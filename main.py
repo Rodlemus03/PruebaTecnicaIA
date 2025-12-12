@@ -221,7 +221,7 @@ def main():
         elif opcion == "4":
             opcion_4_busqueda_semantica()
         elif opcion == "5":
-            print("Saliendo... 👋")
+            print("Saliendo... ")
             break
         else:
             print("[ERROR] Opción no válida. Intenta de nuevo.")
