@@ -1,161 +1,211 @@
-# Transcripción de Audio con Búsqueda por Palabra Clave y Búsqueda Semántica (Prueba Técnica)
+# Monitoreo de Radio Online con Transcripción y Búsqueda Vectorial (Prueba Técnica – IA)
 
-Este proyecto implementa un sistema completo de transcripción de audio en español utilizando modelos de reconocimiento automático de voz (ASR), junto con funcionalidades de búsqueda literal y búsqueda semántica dentro de la transcripción.
+Este proyecto implementa un **pipeline extremo a extremo** para procesar el contenido de una **radio online en vivo**: captura de audio desde un stream, transcripción automática en español, almacenamiento con metadatos, generación de embeddings e indexación vectorial, y búsquedas por **keywords** y **búsqueda semántica** (vectorial).
 
-El objetivo principal es cumplir con los requisitos de la prueba técnica, demostrando integración con un servicio de transcripción, almacenamiento estructurado del resultado y mecanismos de consulta sobre el contenido transcrito. Además, se incluye una opción de búsqueda semántica basada en embeddings como valor adicional.
+El objetivo es cumplir los requisitos del caso práctico de la prueba técnica, demostrando el flujo completo:
+
+**ingesta → transcripción → almacenamiento → indexación → búsqueda**
 
 ---
 
 ## Características principales
 
-1. Transcripción de audio local mediante el modelo Whisper.
-2. Procesamiento y almacenamiento del resultado en formato JSON.
-3. Interfaz web en Flask para:
-   - Subir un archivo de audio.
-   - Visualizar la transcripción generada.
-   - Realizar búsquedas por palabra clave.
-   - Realizar búsquedas semánticas (opcional).
-4. Búsqueda literal por coincidencia exacta de texto.
-5. Búsqueda semántica con embeddings mediante SentenceTransformer (lazy-load para mejorar tiempo de carga).
-6. Ejecución autónoma sin dependencias externas, gracias a la inclusión de FFmpeg local dentro del proyecto.
-7. Script CLI para transcribir audio desde la terminal.
+1. Captura de audio desde un stream de radio online durante un intervalo configurable.
+2. Transcripción local en español mediante Whisper (modelo gratuito, sin APIs de pago).
+3. Almacenamiento estructurado:
+   - Transcripción completa y segmentos en archivos JSON.
+   - Metadatos y texto transcrito en una base de datos SQLite.
+4. Generación de embeddings de texto con SentenceTransformers (`all-MiniLM-L6-v2`).
+5. Indexación vectorial local mediante FAISS.
+6. Búsqueda por palabra clave (coincidencia literal).
+7. Búsqueda semántica basada en similitud vectorial.
+8. Ejecución completa por consola mediante un menú interactivo.
+9. Funcionamiento autónomo usando FFmpeg local incluido en el proyecto (o FFmpeg del sistema).
+
+---
+
+## Link de radio para pruebas
+
+Coloca aquí un **stream directo de audio** (mp3 / aac / m3u8):
+
+**RADIO_STREAM_URL_EJEMPLO:**  
+`https://playerservices.streamtheworld.com/api/livestream-redirect/CADENASER.mp3`
+
+
+
+> Importante: debe ser un stream directo de audio, no una página web con reproductor.
 
 ---
 
 ## Video de demostración
 
-Demostración completa del funcionamiento del sistema:  
-https://youtu.be/iZnoL5oYTc0
+`https://youtu.be/ug31lmSHSsg`
 
 ---
 
 ## Repositorio del proyecto
 
-[https://github.com/Rodlemus03/PruebaTecnicaIA]
+`https://github.com/Rodlemus03/PruebaTecnicaIA`
+
 ---
 
 ## Arquitectura del proyecto
-project/
+
+text
+project_root/
 │
 ├── data/
-│ ├── audio/ # Archivos de audio de entrada
-│ └── transcripts/ # Transcripciones generadas en JSON
+│   ├── audio/              # Audios capturados desde radio o archivos
+│   ├── transcripts/        # Transcripciones en formato JSON
+│   └── transcripts.db      # Base de datos SQLite (metadatos + texto)
 │
-├── ffmpeg/ # FFmpeg local para funcionamiento autónomo
-│ ├── ffmpeg.exe
-│ ├── ffplay.exe
-│ └── ffprobe.exe
+├── vector_index/
+│   ├── faiss.index         # Índice vectorial FAISS
+│   └── metadata.json       # Metadata de segmentos indexados
+│
+├── ffmpeg/
+│   ├── ffmpeg.exe
+│   ├── ffplay.exe
+│   └── ffprobe.exe
 │
 ├── src/
-│ ├── init.py
-│ ├── asr_service.py # Lógica de transcripción Whisper + FFmpeg
-│ ├── transcribe_audio.py # Script CLI
-│ ├── transcript_repository.py
-│ └── web_app.py # Servidor Flask + búsquedas
+│   ├── __init__.py
+│   ├── stream_capture.py        # Captura audio desde stream online
+│   ├── asr_service.py           # Whisper local + configuración FFmpeg
+│   ├── transcript_repository.py # JSON + SQLite
+│   ├── embeddings_service.py    # Embeddings (SentenceTransformers)
+│   ├── vector_index.py          # FAISS + metadata (robusto)
+│   └── search_engine.py         # Keyword search + semantic search
 │
-├── static/
-│ └── styles.css # Estilos de la interfaz web
+├── scripts/                     # Scripts CLI opcionales
+│   ├── capture_radio.py
+│   ├── transcribe_file.py
+│   ├── index_transcripts.py
+│   └── search_cli.py
 │
-├── templates/
-│ ├── index.html
-│ ├── layout.html
-│ └── result.html
-│
-├── README.md
-└── requirements.txt
+├── main.py                  # Menú de consola (pipeline completo)
+├── requirements.txt
+└── README.md
 
-## Instalación
+## Requisitos
 
-1. Clonar el repositorio.
+Python 3.10 o superior
 
-2. Instalar dependencias: pip install -r requirements.txt
+Pip actualizado
 
-3.  No se requiere instalación de FFmpeg en el sistema.  
-   FFmpeg está incluido en el proyecto y es utilizado desde el directorio local.
+Sistema operativo Windows, macOS o Linux
 
-## Uso
+Memoria RAM recomendada: 2 GB o más
 
-### Ejecutar la aplicación web
+## INSTALACION
+pip install -r requirements.txt
 
-Luego acceder en el navegador:
+FFmpeg ya se encuentra en el sistema, estan incluidos los exe.
 
-http://127.0.0.1:5000
+## Uso (Menú de consola)
 
+Ejecutar el sistema:
 
-La aplicación permite:
+python main.py
 
-- Subir un archivo de audio.
-- Transcribirlo localmente.
-- Visualizar la transcripción.
-- Buscar texto dentro de la transcripción.
-- Realizar búsqueda semántica si el modelo de embeddings puede cargarse en el entorno.
+Opciones disponibles:
 
-La carga del modelo de embeddings utiliza un sistema de lazy-load para evitar demoras durante el inicio del servidor.
+1. Capturar audio de radio y transcribir
 
----
+2. Indexar transcripciones en el índice vectorial
 
-### Ejecutar la transcripción desde la terminal
-python -m src.transcribe_audio data/audio/audio_entrada.mp3
+3. Buscar por palabra clave
 
+4. Buscar de forma semántica
 
-Esto generará un archivo JSON en `data/transcripts/`.
+5. Salir
 
----
+## Flujo recomendado (end-to-end)
 
-## Búsquedas
+# Captura y transcripción
 
-### Búsqueda por palabra clave
+1. Ingesta de audio desde radio online.
 
-Realiza coincidencias literales (insensitive case) sobre los segmentos transcritos.
+2. Transcripción automática en español.
 
-### Búsqueda semántica
+3. Guardado de JSON + registro en SQLite.
 
-Usa embeddings generados por SentenceTransformer (`all-MiniLM-L6-v2`).  
-Permite encontrar fragmentos relacionados aunque las palabras no coincidan literalmente.
+# Indexación
 
-Esta función es opcional y se activa solo si el entorno soporta el modelo.
+1. Generación de embeddings por segmento.
 
----
+2. Inserción en índice FAISS.
 
-## Servicio y modelo de ASR utilizados
+3. Almacenamiento de metadata.
 
-El sistema utiliza el modelo Whisper en su variante local, ejecutado mediante la librería `openai-whisper`. Whisper es un modelo de reconocimiento automático de voz desarrollado por OpenAI y disponible para uso local sin necesidad de llamadas a una API externa.
+# Búsqueda
 
-Whisper permite realizar transcripciones en español con una precisión adecuada para audios cortos y de buena calidad, cumpliendo correctamente los requerimientos de esta prueba técnica.
+1. Keyword search sobre texto completo.
 
-### Limitaciones conocidas
+2. Semantic search sobre segmentos vectorizados.
 
-- El desempeño puede verse afectado por ruido de fondo, ecos o grabaciones de baja calidad.
-- Los modelos pequeños de Whisper (como `tiny`) priorizan velocidad sobre precisión, lo que puede generar errores en frases complejas.
-- Audios largos requieren más tiempo de procesamiento.
-- No incluye funcionalidades adicionales como diarización (identificación de hablantes) o traducción en esta implementación.
-- La ejecución es local y depende directamente de los recursos disponibles en el equipo.
+## Busquedas
 
----
+# Búsqueda por palabra clave
 
-## Notas técnicas
+1. Coincidencias literales (case-insensitive) sobre el texto transcrito.
 
-- FFmpeg se resuelve mediante rutas locales para evitar configuraciones adicionales en el PATH del sistema.
-- Whisper se ejecuta localmente y no depende de servicios externos.
-- El sistema utiliza carga diferida del modelo de embeddings para optimizar el tiempo de inicio.
-- La aplicación está diseñada para ejecutarse únicamente con `pip install -r requirements.txt`, sin configuraciones adicionales.
+2. Resultados con fragmentos (snippets) y metadatos.
 
----
+3 Búsqueda semántica
 
-## Requerimientos mínimos
+1. Usa embeddings generados con SentenceTransformers.
 
-- Python 3.10 o superior  
-- Pip actualizado  
-- 2 GB de RAM (mínimo recomendado)  
-- Sistema operativo Windows, macOS o Linux  
+2. Recupera segmentos relacionados aunque no coincidan literalmente las palabras.
 
----
+3. Ordena resultados por score de similitud.
+
+## Modelos utilizados
+# ASR (Reconocimiento de Voz)
+
+1. Whisper (ejecución local).
+
+2. Modelo utilizado: tiny.
+
+3. No requiere servicios externos ni APIs de pago.
+
+# Embeddings
+
+1. sentence-transformers/all-MiniLM-L6-v2.
+
+2. Modelo gratuito para generación de embeddings semánticos.
+
+# Índice vectorial
+
+1. FAISS (faiss-cpu).
+
+2. Similaridad coseno usando embeddings normalizados.
+
+## Decisiones técnicas
+
+1. SQLite como base de datos ligera y sin dependencias externas.
+
+2. JSON para preservar estructura completa de los segmentos generados por Whisper.
+
+3. FAISS como solución local y eficiente para búsqueda vectorial.
+
+4. Indexación por segmentos para mejorar la precisión de resultados.
+
+5. Arquitectura modular con separación clara de responsabilidades.
+
+## Limitaciones conocidas
+
+1. Whisper tiny prioriza velocidad sobre precisión.
+
+2. El ruido o música fuerte en el stream puede afectar la transcripción.
+
+3. La primera ejecución puede descargar el modelo de embeddings.
+
+4. La solución está orientada a evaluación técnica, no a producción a gran escala.
 
 ## Contacto
 
-Para consultas técnicas sobre esta prueba o su implementación:
+# Correo: rodlemus03@gmail.com
 
-Correo: rodlemus03@gmail.com  
-Teléfono: 30426422  
-
-Mauricio Lemus
+# Teléfono: 30426422
+# Nombre: Mauricio Lemus

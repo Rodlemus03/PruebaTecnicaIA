@@ -1,0 +1,96 @@
+{
+  "text": " Yonario Forever. 11. Ahora y siempre, bien jugado. Cuega responsablemente y solo si eres mayor de edad.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 1.0,
+      "text": " Yonario Forever.",
+      "tokens": [
+        50364,
+        398,
+        266,
+        4912,
+        30703,
+        13,
+        50414
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.5910936013246194,
+      "compression_ratio": 1.10752688172043,
+      "no_speech_prob": 0.028934400528669357
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 1.0,
+      "end": 2.0,
+      "text": " 11.",
+      "tokens": [
+        50414,
+        2975,
+        13,
+        50464
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.5910936013246194,
+      "compression_ratio": 1.10752688172043,
+      "no_speech_prob": 0.028934400528669357
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 2.0,
+      "end": 3.6,
+      "text": " Ahora y siempre, bien jugado.",
+      "tokens": [
+        50464,
+        18840,
+        288,
+        12758,
+        11,
+        3610,
+        9568,
+        1573,
+        13,
+        50544
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.5910936013246194,
+      "compression_ratio": 1.10752688172043,
+      "no_speech_prob": 0.028934400528669357
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 3.6,
+      "end": 5.6000000000000005,
+      "text": " Cuega responsablemente y solo si eres mayor de edad.",
+      "tokens": [
+        50544,
+        383,
+        622,
+        3680,
+        2914,
+        712,
+        4082,
+        288,
+        6944,
+        1511,
+        30065,
+        10120,
+        368,
+        1257,
+        345,
+        13,
+        50644
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.5910936013246194,
+      "compression_ratio": 1.10752688172043,
+      "no_speech_prob": 0.028934400528669357
+    }
+  ],
+  "language": "es"
+}

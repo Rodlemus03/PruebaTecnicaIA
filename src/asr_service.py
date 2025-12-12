@@ -4,7 +4,6 @@ import shutil
 
 import whisper
 
-
 # ====== CONFIGURACIÓN FFMPEG LOCAL ======
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -12,40 +11,46 @@ FFMPEG_DIR = BASE_DIR / "ffmpeg"
 
 
 def setup_ffmpeg() -> None:
-    # ffmpeg ya disponible globalmente
+    """
+    Se asegura de que ffmpeg esté disponible en PATH.
+    Usa el ffmpeg.exe local si existe.
+    """
     if shutil.which("ffmpeg"):
         return
 
-    # ffmpeg incluido en el proyecto 
     local_ffmpeg = FFMPEG_DIR / "ffmpeg.exe"
     if local_ffmpeg.exists():
         os.environ["PATH"] = str(FFMPEG_DIR) + os.pathsep + os.environ.get("PATH", "")
         return
 
     print(
-        "[WARN] No se encontró ffmpeg en PATH ni en la carpeta 'ffmpeg/'. "
-        "Asegúrate de incluir ffmpeg.exe en IA/ffmpeg o tener ffmpeg instalado en el sistema."
+        "[WARN] No se encontró ffmpeg en PATH ni en 'ffmpeg/'. "
+        "Incluye ffmpeg.exe en la carpeta ffmpeg o instálalo en el sistema."
     )
 
 
 setup_ffmpeg()
 
-
 # ====== MODELO WHISPER LOCAL ======
 
-# Carga del modelo local (tiny)
 MODEL = whisper.load_model("tiny")
 
 
-def transcribe_audio(audio_path: str, language: str = "es"):
-    audio_path = Path(audio_path).resolve().as_posix()
-
-    print(f"[INFO] Transcribiendo localmente: {audio_path}")
+def transcribe_audio(audio_path: str, language: str = "es") -> dict:
+    """
+    Transcribe un archivo de audio usando Whisper local.
+    Devuelve un dict con:
+        - text: texto completo
+        - segments: lista de segmentos (start, end, text, etc.)
+        - language: idioma
+    """
+    path = Path(audio_path).resolve().as_posix()
+    print(f"[INFO] Transcribiendo audio localmente: {path}")
 
     result = MODEL.transcribe(
-        audio_path,
+        path,
         language=language,
-        fp16=False 
+        fp16=False,  # para CPU
     )
 
     return {

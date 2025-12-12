@@ -1,0 +1,110 @@
+{
+  "text": " Esta terminura es un bien en el ento Yo solo quiero dejarme llevar por un caballo salvaje Una dulce de mes de al Un aviso no le hagan un entorno en taléctrica",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 5.0,
+      "text": " Esta terminura es un bien en el ento",
+      "tokens": [
+        50364,
+        20547,
+        10761,
+        2991,
+        785,
+        517,
+        3610,
+        465,
+        806,
+        948,
+        78,
+        50614
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.8589432194547834,
+      "compression_ratio": 1.3361344537815125,
+      "no_speech_prob": 0.07547318935394287
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 6.0,
+      "end": 12.0,
+      "text": " Yo solo quiero dejarme llevar por un caballo salvaje",
+      "tokens": [
+        50664,
+        7616,
+        6944,
+        16811,
+        24391,
+        1398,
+        30374,
+        1515,
+        517,
+        5487,
+        37104,
+        26858,
+        11153,
+        50964
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.8589432194547834,
+      "compression_ratio": 1.3361344537815125,
+      "no_speech_prob": 0.07547318935394287
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 12.0,
+      "end": 15.0,
+      "text": " Una dulce de mes de al",
+      "tokens": [
+        50964,
+        15491,
+        44012,
+        384,
+        368,
+        3813,
+        368,
+        419,
+        51114
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.8589432194547834,
+      "compression_ratio": 1.3361344537815125,
+      "no_speech_prob": 0.07547318935394287
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 15.0,
+      "end": 20.0,
+      "text": " Un aviso no le hagan un entorno en taléctrica",
+      "tokens": [
+        51114,
+        1156,
+        1305,
+        19227,
+        572,
+        476,
+        324,
+        1275,
+        517,
+        948,
+        21998,
+        465,
+        4023,
+        526,
+        349,
+        15192,
+        51364
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.8589432194547834,
+      "compression_ratio": 1.3361344537815125,
+      "no_speech_prob": 0.07547318935394287
+    }
+  ],
+  "language": "es"
+}
